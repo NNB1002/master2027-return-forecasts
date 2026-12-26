@@ -1,41 +1,55 @@
-# Benchmarking Multi-Horizon Return Forecasts for Three Vietnamese Oil and Gas Stocks
+# Benchmarking of Multi-Horizon Stock Return Forecasts for Vietnam's Oil and Gas Stocks
 
-[Download the complete replication package](https://github.com/NNB1002/master2027-return-forecasts/raw/refs/heads/main/MASTER2027_GitHub.zip) · [Browse the analysis code](CODE.md) · [Input schemas](INPUTS.md)
+[Download the replication ZIP](https://github.com/NNB1002/master2027-return-forecasts/raw/refs/heads/main/MASTER2027_GitHub.zip) · [Browse the code](CODE.md) · [Input schemas](INPUTS.md)
 
-This repository accompanies the MASTER 2027 paper on GAS, PVD and PVS. The package contains anonymized analysis code, split manifests, model settings, audit logs and aggregate results. All comparisons use the same 14,871 forecast targets from January 2020 through August 2026. The supplementary analyses reuse an inspected evaluation period and are exploratory.
+This package accompanies the MASTER 2027 camera-ready paper. We compare forecasts for PVD, GAS and PVS over 1, 5 and 20 trading sessions. Each comparison uses the same targets within a stock and horizon, for 14,871 matched targets from January 2020 through August 2026. The expanded grid and supplementary analyses reuse an inspected evaluation period. Tables II–V report exploratory results.
 
-## Verify the reported results
+## Verify the public package
 
-Extract **MASTER2027_GitHub.zip**, open the directory containing verify_release.py and run the following command with Python 3.10 or later. No external Python packages or data downloads are needed for this check.
+Download **MASTER2027_GitHub.zip** using the link above. If you use GitHub’s **Code → Download ZIP**, extract the repository first and then extract **MASTER2027_GitHub.zip** inside it.
+
+Open the folder containing `verify_release.py` and `SHA256SUMS`. Run the following command with Python 3.10 or later. The public check uses only the standard library.
 
 ```sh
 python3 verify_release.py
 ```
 
-The script checks file integrity, split dates, target counts and reported comparisons, then reconstructs Table V. The archive preserves the folder structure needed to run the analysis. The files below are also displayed separately for inspection.
+The output includes checks of split boundaries, target counts, forecast comparisons and the nine RMSE rows of Table V. The README inside the archive maps each table to its supporting files and gives instructions for rerunning the analyses.
 
 | Design | Splits | Checks |
 | --- | --- | --- |
 | Annual | [63 outer splits](annual_outer.csv) and [252 inner splits](annual_inner.csv) | [Annual replay](annual_replay.csv), [forecast audit](forecast_audit.json), [test log](forecast_checks.txt) |
 | Quarterly | [243 outer splits with four model selections per split](quarterly_fits.csv) and [1,125 inner slices](quarterly_inner.csv) | [Refit audit and candidate grid](refit_audit.json), [test log](refit_checks.txt) |
 
-## What changes with quarterly refitting?
+## Results to check
 
-Number of stock–horizon cells out of nine in which the adjusted interval for XGBoost minus Ridge squared loss lies above zero. Comparisons use matched refitting schedules for both models and 40-session blocks.
+In Table II, a fitted forecast leads in seven of the nine stock–horizon cells. The largest RMSE reduction relative to zero is **0.24%** (GAS, one session). All seven pointwise intervals include zero. The 95% model confidence sets retain the zero-return forecast in all nine cells under both eight-model grids.
 
-| Tree grid | Annual | Quarterly, January settings | Quarterly, renewed tuning |
+### Refitting and model choice (Sections IV.B–D)
+
+The counts below give the number of cells out of nine where the Bonferroni-adjusted interval for the mean squared loss of XGBoost minus that of Ridge lies above zero. Both models follow the same refitting schedule. The paired bootstrap uses 40-session blocks within years.
+
+| XGBoost grid | Annual (A) | Quarterly with January settings (F) | Quarterly with retuning (Q) |
 | --- | ---: | ---: | ---: |
 | Original | 7 | 7 | 7 |
 | Expanded | 1 | 3 | 0 |
 
-At PVS and 20 sessions, the first two years account for 96.3% of the cumulative annual expanded-grid XGBoost loss gap relative to Ridge. The result depends on the refitting rule. The eight-model confidence sets retain the zero-return forecast in all nine cells under both grids.
+For annual XGB-exp, the single adjusted lead for Ridge occurs at PVS over 20 sessions. The first two years account for 96.3% of the cumulative loss gap in that cell. The joint test retains both models there. Retention does not establish equal accuracy. Adding annual ElasticNet changes the lowest-RMSE forecast only at GAS over 20 sessions.
+
+### Direction, downside error and costs (Section IV.E)
+
+Each measure of direction and downside error has 63 comparisons (seven fitted forecasts × nine cells). No directional gain over always predicting an increase survives adjustment. Six adjusted intervals favor a fitted forecast over zero for mean absolute error on the lowest 5% of realized returns, all for PVD at one or five sessions.
+
+At 10 basis points per side, buy-and-hold earns higher net compound annual growth in all seven cells where a fitted forecast leads Table II. The separate annual ElasticNet strategy for GAS over 20 sessions earns 8.80% versus 5.59% for buy-and-hold. The paired 95% interval for the difference includes zero (−5.09 to 11.49 percentage points).
 
 ## Scope of replication
 
-The archive README maps each table to the supporting files. The repository excludes third-party market histories, observation-level predictors, realized returns and individual forecasts. Full re-estimation and resampling require authorized access to the input snapshots described in [INPUTS.md](INPUTS.md). The public checks operate on aggregate results and logs. They cannot independently verify the raw series.
+The public files contain anonymized code, split manifests, tuning records, audit logs and aggregate results. Full replication requires authorized access to both the third-party market data described in Section III and the archived observation-level forecasts listed in [INPUTS.md](INPUTS.md). The public package excludes those inputs, individual returns and predictions. The verification script checks internal consistency and reconstructs Table V from stored results. It cannot independently validate the source histories or refit the models.
 
-**Archive SHA-256**
+## Archive integrity
+
+Compare the SHA-256 of **MASTER2027_GitHub.zip** with the value below before extraction. This hash applies to the replication ZIP linked above, not the repository ZIP generated by GitHub.
 
 ```text
-ec7784c9eb503cd5ed67c32fdf984847c2a0c551a1ca1e62ddf98e5fad1ebc7b
+92e855ea86ca140ea118325cb2326a6f0c850405d5cb6196a309661417e34f0a
 ```
