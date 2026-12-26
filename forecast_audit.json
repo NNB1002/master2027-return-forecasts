@@ -1,0 +1,13 @@
+{
+  "n_keys": 14871,
+  "rows": 163581,
+  "max_rmse_diff": 9.71445146547012e-17,
+  "seed": 20261225,
+  "replications": 10000,
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sha256": {
+    "MASTER2027_Analysis_and_Figure_Data_20261109.zip": "e7721b417349a787a30de601155663990d777cb67b58fa94b40026a8bdf206b7",
+    "MASTER2027_Sensitivity_Audit.zip": "05b6f74d3c6b2c48bd6e1cbc20f8f0bf307e561304e51fd5d5608a99ca5a96ff"
+  }
+}

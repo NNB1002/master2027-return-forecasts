@@ -1,0 +1,11 @@
+GAS 1 expanded {'RWDrift': 'HistoricalMean'}
+GAS 1 original {'RWDrift': 'HistoricalMean'}
+PVD 1 expanded {'RWDrift': 'HistoricalMean'}
+PVD 1 original {'RWDrift': 'HistoricalMean'}
+PVD 20 expanded {'Lasso': 'HistoricalMean'}
+PVD 20 original {'Lasso': 'HistoricalMean'}
+PVS 1 expanded {'RWDrift': 'HistoricalMean'}
+PVS 1 original {'RWDrift': 'HistoricalMean'}
+PVS 5 expanded {'Lasso': 'HistoricalMean'}
+PVS 5 original {'Lasso': 'HistoricalMean'}
+PASS: circular block indices, 18 MCS sets, cash, compounded buy-and-hold, staggered exposure and cost monotonicity

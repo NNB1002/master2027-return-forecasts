@@ -1,0 +1,5 @@
+Verified 243 outer quarterly splits and 1125 inner validation slices. Annual 63 original split counts and expanded parameters identical. Max annual CV difference 1.1102230246251565e-16
+Max independently refit ElasticNet prediction discrepancy 4.7573459061034384e-11
+Matched 14871 targets. All Q1 forecasts identical to annual.
+RMSE, analytical decomposition and 2020 contribution sums verified.
+Checked both input archive hashes, nine Lasso net CAGRs against Phase 1 and adjusted Ridge comparison counts.
